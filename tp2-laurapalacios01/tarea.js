@@ -8,29 +8,47 @@ let piezas = [
     { correlativo: 6, nombre: " Pieza 2"}, 
     { correlativo: 7, nombre: " Pieza 1"}, 
     { correlativo: 8, nombre: " Pieza 7"}, 
-    { correlativo: 9, nombre: " Pieza 1"},
+    { correlativo: 8, nombre: " Pieza 1"},
     { correlativo: 10, nombre: " Pieza 11"},
     { correlativo: 11, nombre: " Pieza 1"},
     { correlativo: 12, nombre: " Pieza 3"}
 
 ]
 
+//Para verificar correlativos únicos
+let conteocorr = {}
+
+let piezasUnicas = [];
+
+piezas.forEach(pieza => {
+    if (!conteocorr[pieza.correlativo]) {
+        conteocorr[pieza.correlativo] = true;
+        piezasUnicas.push(pieza);
+    }
+});
+
+//console.log(piezasUnicas)
+
+//ahora utilizo este valor en mi función
+
+
 let favorita = {nombre: " Pieza 7"};
 //tener ojo con que sea el mismo nombre, no es lo mismo "Pieza 7" que " Pieza 7"
 
 let arr_resultados = []
 
-function contar(piezas, favorita){
+function contar(piezasUnicas, favorita){
 
     let conteo= {}
     //conteo inicial
-    piezas.forEach(pieza => {
+    piezasUnicas.forEach(pieza => {
         if (conteo[pieza.nombre]){
             conteo[pieza.nombre]= conteo[pieza.nombre]+1;
         } else {
             conteo[pieza.nombre]= 1;
         }
     })
+    //Aquí si no se da la pieza favorita se ingresa con un 0 ya que fue 0 veces mencionada
     if (favorita.nombre in conteo){
     }
     else {
@@ -78,7 +96,7 @@ function contar(piezas, favorita){
     //console.log(conteo)
     
 
-    //paso 4: sumar si hay empate 
+    //paso 4: sumar si hay empate, solo podrá existir un empate ya que en el paso 3 ya hice cambio al numero mayor
     empate = 0
     for (let pieza in conteo) {
         if (pieza !== favorita.nombre){
@@ -109,4 +127,4 @@ function contar(piezas, favorita){
     }
 }
 
-contar(piezas, favorita)
+contar(piezasUnicas, favorita)
