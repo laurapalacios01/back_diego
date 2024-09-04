@@ -1,3 +1,4 @@
+//Para correr el codigo es node tarea.js
 let piezas = [
     { correlativo: 0, nombre: " Pieza 1"},
     { correlativo: 1, nombre: " Pieza 9"},
@@ -12,8 +13,11 @@ let piezas = [
     { correlativo: 10, nombre: " Pieza 11"},
     { correlativo: 11, nombre: " Pieza 1"},
     { correlativo: 12, nombre: " Pieza 3"}
-
 ]
+
+
+let favorita = {nombre: " Pieza 7"};
+//tener ojo con que sea el mismo nombre, no es lo mismo "Pieza 7" que " Pieza 7"
 
 //Para verificar correlativos únicos
 let conteocorr = {}
@@ -28,12 +32,7 @@ piezas.forEach(pieza => {
 });
 
 //console.log(piezasUnicas)
-
 //ahora utilizo este valor en mi función
-
-
-let favorita = {nombre: " Pieza 7"};
-//tener ojo con que sea el mismo nombre, no es lo mismo "Pieza 7" que " Pieza 7"
 
 let arr_resultados = []
 
@@ -76,7 +75,7 @@ function contar(piezasUnicas, favorita){
     //console.log(conteo)
 
 
-    //paso 3: cambio valores sin es mayor al favorito
+    //paso 3: cambio valores si hay algún elemento mayor al favorito
     piezamayor = null
     numeromayor = -1
     for (let pieza in conteo){
