@@ -38,7 +38,7 @@ function contar(piezas, favorita){
     }
     //console.log(conteo)
 
-    //descuento 10%
+    //paso 1: descuento 10%
     for (let pieza in conteo){
         if (pieza !== favorita.nombre){
             conteo[pieza]= Math.trunc(conteo[pieza]*0.9)
@@ -47,7 +47,7 @@ function contar(piezas, favorita){
     }
     //console.log(conteo)
 
-    //suma divisible por 5
+    //paso 2: suma si alguno es divisible por 5
     for (let pieza in conteo){
         if (pieza !== favorita.nombre){
             if (conteo[pieza] % 5 == 0 && conteo[pieza]>=5){
@@ -58,7 +58,7 @@ function contar(piezas, favorita){
     //console.log(conteo)
 
 
-    //cambio valores
+    //paso 3: cambio valores sin es mayor al favorito
     piezamayor = null
     numeromayor = -1
     for (let pieza in conteo){
@@ -78,7 +78,7 @@ function contar(piezas, favorita){
     //console.log(conteo)
     
 
-    //empate 
+    //paso 4: sumar si hay empate 
     empate = 0
     for (let pieza in conteo) {
         if (pieza !== favorita.nombre){
@@ -93,7 +93,7 @@ function contar(piezas, favorita){
     }
     //console.log(conteo)
 
-    
+    //Paso 5: anular si favorito es 0 o imprimir resultado
     if (conteo[favorita.nombre]==0){
         console.log("Contabilización anulada, se debe repetir")
     }
