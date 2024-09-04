@@ -1,0 +1,107 @@
+let piezas = [
+    { correlativo: 0, nombre: " Pieza 1"},
+    { correlativo: 1, nombre: " Pieza 9"},
+    { correlativo: 2, nombre: " Pieza 7"},
+    { correlativo: 3, nombre: " Pieza 1"},
+    { correlativo: 4, nombre: " Pieza 2"},
+    { correlativo: 5, nombre: " Pieza 1"},
+    { correlativo: 6, nombre: " Pieza 2"},
+    { correlativo: 7, nombre: " Pieza 1"}, 
+    { correlativo: 8, nombre: " Pieza 7"}, 
+    { correlativo: 9, nombre: " Pieza 1"}, 
+    { correlativo: 10, nombre: " Pieza 11"}, 
+    { correlativo: 11, nombre: " Pieza 1"},
+    { correlativo: 12, nombre: " Pieza 3"},
+    { correlativo: 13, nombre: " Pieza 2"}, 
+    { correlativo: 14, nombre: " Pieza 2"},
+    { correlativo: 15, nombre: " Pieza 2"},
+    { correlativo: 16, nombre: " Pieza 2"},
+    { correlativo: 17, nombre: " Pieza 2"},
+    { correlativo: 17, nombre: " Pieza 1"},
+
+]
+
+let favorita = {nombre: " Pieza 7"};
+
+let arr_resultados = []
+
+function contar(piezas, favorita){
+
+    let conteo= {};
+    //conteo inicial
+    piezas.forEach(pieza => {
+        if (conteo[pieza.nombre]){
+            conteo[pieza.nombre]= conteo[pieza.nombre]+1;
+        } else {
+            conteo[pieza.nombre]= 1;
+        }
+
+    });
+    console.log(conteo)
+
+    //descuento 10%
+    for (let pieza in conteo){
+        if (pieza !== favorita.nombre){
+            conteo[pieza]= Math.trunc(conteo[pieza]*0.9)
+            // Aquí utilicé https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Math/trunc para ver como truncar el valor
+        }
+    }
+    console.log(conteo)
+
+    //suma divisible por 5
+    for (let pieza in conteo){
+        if (pieza !== favorita.nombre){
+            if (conteo[pieza] % 5 == 0 && conteo[pieza]>=5){
+                conteo[favorita.nombre] += 1;
+            }
+        }
+    } 
+    console.log(conteo)
+
+    //cambio valores
+    piezamayor = null
+    numeromayor = -1
+    for (let pieza in conteo){
+        if (pieza !== favorita.nombre){
+            if (conteo[pieza] > numeromayor) { 
+                piezamayor = pieza;
+                numeromayor = conteo[pieza];
+            }
+        }
+    }
+    console.log(piezamayor, numeromayor)
+    if (numeromayor>conteo[favorita.nombre]){
+        valor = conteo[favorita.nombre]
+        conteo[favorita.nombre]=conteo[piezamayor]
+        conteo[piezamayor] = valor
+    }
+    
+    console.log(conteo)
+
+    //empate 
+    for (let pieza in conteo) {
+        if (pieza !== favorita.nombre){
+            if (conteo[pieza]==conteo[favorita.nombre]){
+                conteo[favorita.nombre] += 3
+            }
+
+        }
+    }
+    console.log(conteo)
+    
+    if (conteo[favorita.nombre]==0){
+        //console.log("Contabilización anulada, se debe repetir")
+    }
+    else{
+        for (let pieza in conteo){
+            arr_resultados.push({pieza: pieza, total:conteo[pieza]})
+        }
+        arr_resultados.sort((a, b) => b.total - a.total);
+        //aquí utilicé https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/sort para ver como ordenar los valores
+        arr_resultados.forEach(item => {
+            //console.log(`${item.pieza}: ${item.total}`);
+        });
+    }
+}
+
+contar(piezas, favorita)
